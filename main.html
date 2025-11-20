@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Srijan Subedi - IT Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font family -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for the portfolio */
+        :root {
+            /* Light theme colors */
+            --primary-color: #ffffff;
+            /* White background */
+            --secondary-color: #f8fafc;
+            /* Light gray for cards */
+            --accent-color: #3b82f6;
+            /* Bright Blue (for highlights) */
+            --text-color: #1e293b;
+            /* Dark text for contrast */
+            --bg-color: #f1f5f9;
+            /* Light background */
+            --border-color: #e2e8f0;
+            /* Light borders */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+        }
+
+        .card {
+            /* Using secondary color for card backgrounds */
+            background-color: var(--secondary-color);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Tab Styles */
+        .tab-button {
+            transition: all 0.3s ease;
+            color: var(--text-color);
+            border-bottom: 2px solid transparent;
+            font-weight: 500;
+        }
+
+        .tab-button.active {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Gradient backgrounds */
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* Floating animation */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Profile photo styling */
+        .profile-photo {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+
+<body class="antialiased p-4 sm:p-8">
+
+    <div class="container mx-auto">
+
+        <!-- Header / Hero Section - Redesigned with reduced gap -->
+        <header class="py-6 px-4 mb-8 rounded-2xl gradient-bg shadow-2xl text-white">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 md:gap-6">
+                <!-- Content on the left -->
+                <div class="md:w-1/2 mb-4 md:mb-0 text-center md:text-left">
+                    <h1 class="text-3xl sm:text-4xl font-extrabold mb-2">Srijan Subedi</h1>
+                    <p class="text-lg text-blue-100 font-light mb-4">IT Graduate & Web Enthusiast</p>
+
+                    <!-- Download CV Section -->
+
+                    <a href="Srijan_Subedi_Resume.pdf" download="Srijan_Subedi_Resume.pdf"
+                        class="inline-flex items-center justify-center px-5 py-2 border border-transparent text-sm font-medium rounded-full text-blue-600 bg-white hover:bg-blue-50 transition duration-300 shadow-lg transform hover:scale-105 mb-4">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        Download Full CV (PDF)
+                    </a>
+
+                    <!-- Contact Info -->
+                    <div class="space-y-1 text-sm text-blue-100">
+                        <div class="flex items-center justify-center md:justify-start">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8m-2 4v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7"></path>
+                            </svg>
+                            <a href="mailto:subedi.srijan8@gmail.com"
+                                class="hover:text-white transition duration-200">subedi.srijan8@gmail.com</a>
+                        </div>
+                        <div class="flex items-center justify-center md:justify-start">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
+                                </path>
+                            </svg>
+                            <a href="tel:0431139945" class="hover:text-white transition duration-200">0431139945</a>
+                        </div>
+                        <div class="flex items-center justify-center md:justify-start">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z">
+                                </path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <span> kings beach caloundra, 4552, QLD</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Photo on the right -->
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="w-40 h-40 md:w-44 md:h-44 rounded-full overflow-hidden profile-photo floating">
+                        <img src="srijan_pic.jpg"
+                            alt="Srijan Subedi" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content with Tabs -->
+        <main class="bg-white p-6 sm:p-8 rounded-2xl shadow-xl">
+
+            <!-- Tab Navigation -->
+            <nav class="border-b-2 border-gray-200 mb-6">
+                <div class="flex flex-wrap sm:flex-nowrap space-x-3 sm:space-x-6 -mb-0.5">
+                    <button class="tab-button px-3 py-2 text-base active" data-tab="profile">Profile & Skills</button>
+                    <button class="tab-button px-3 py-2 text-base" data-tab="experience">Experience</button>
+                    <button class="tab-button px-3 py-2 text-base" data-tab="education">Education</button>
+                    <button class="tab-button px-3 py-2 text-base" data-tab="certificates">Certificates</button>
+                </div>
+            </nav>
+
+            <!-- Tab Content: Profile & Skills -->
+            <section id="profile" class="tab-content active">
+                <h2 class="text-2xl font-bold mb-4 border-l-4 border-blue-500 pl-3">Profile Summary</h2>
+                <p class="text-gray-700 leading-relaxed mb-6 bg-blue-50 p-4 rounded-lg shadow-inner">
+                   IT Graduate skilled in full-stack development (ReactJS, AngularJS, JavaScript, Python) and Microsoft Azure cloud services (Machine Learning, Bot Service). Experienced in creating responsive UIs with HTML5, CSS3, and Tailwind CSS and automating business processes with Power Platform. A passionate problem-solver with a strong foundation in C/C++, eager to contribute to innovative projects and expand practical expertise in a professional IT environment.
+                </p>
+
+                <h2 class="text-2xl font-bold mb-4 border-l-4 border-blue-500 pl-3">Technical Skills</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <!-- Technical Skills Group 1 -->
+                    <div>
+                        <h3 class="text-lg font-semibold mb-2 text-gray-800">Programming & Web</h3>
+                        <div class="flex flex-wrap gap-2">
+                             <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">C /
+                                C++</span>
+                                 <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">AngularJS/ ReactJS</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">HTML5 /
+                                CSS3</span>
+                            <span
+                                class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">JavaScript
+                                </span>
+                                <span
+                                class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Azure Machine Learning
+                                </span>
+                                <span
+                                class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Azure Bot Service
+                                </span>
+                                 <span
+                                class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Power Apps/ Power Automate
+                                </span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">PHP
+                                (Basic)</span>
+                            <span
+                                class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">WordPress</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Tailwind
+                                CSS</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Python
+                                </span>
+                        </div>
+                    </div>
+                    <!-- Technical Skills Group 2 -->
+                    <div>
+                        <h3 class="text-lg font-semibold mb-2 text-gray-800">Systems & Data</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">MySQL /
+                                Database Mgmt</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Network
+                                Troubleshooting</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Windows /
+                                Linux OS</span>
+                            <span
+                                class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Statistical
+                                Analysis Tools</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="text-2xl font-bold mb-4 border-l-4 border-blue-500 pl-3">Core Soft Skills</h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                    <div class="card p-3 rounded-lg flex items-center">
+                        <span class="text-blue-500 mr-2">💡</span> Problem solving
+                    </div>
+                    <div class="card p-3 rounded-lg flex items-center">
+                        <span class="text-blue-500 mr-2">🤝</span> Team Work
+                    </div>
+                    <div class="card p-3 rounded-lg flex items-center">
+                        <span class="text-blue-500 mr-2">🗣️</span> Communication skills
+                    </div>
+                    <div class="card p-3 rounded-lg flex items-center">
+                        <span class="text-blue-500 mr-2">⏱️</span> Time management
+                    </div>
+                    <div class="card p-3 rounded-lg flex items-center">
+                        <span class="text-blue-500 mr-2">💻</span> Customer service
+                    </div>
+                    <div class="card p-3 rounded-lg flex items-center">
+                        <span class="text-blue-500 mr-2">🧠</span> Quick Learner
+                    </div>
+                </div>
+
+                <h2 class="text-2xl font-bold mt-6 mb-4 border-l-4 border-blue-500 pl-3">Languages & Interests</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <h3 class="text-lg font-semibold mb-2">Languages</h3>
+                        <ul class="list-disc list-inside ml-4 space-y-1 text-gray-600">
+                            <li>Nepali (Native)</li>
+                            <li>Hindi (Fluent)</li>
+                            <li>English (Fluent)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold mb-2">Interests</h3>
+                        <ul class="list-disc list-inside ml-4 space-y-1 text-gray-600">
+                            <li>Playing Soccer</li>
+                            <li>Playing Guitar</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab Content: Experience -->
+            <section id="experience" class="tab-content">
+                <h2 class="text-2xl font-bold mb-4 border-l-4 border-blue-500 pl-3">Professional and Academic Experience
+                </h2>
+
+                <!-- Experience Item 1: Academic Project - ENHANCED DETAIL -->
+                <div class="card p-5 rounded-xl mb-4">
+                    <div class="sm:flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-semibold text-blue-600">Athlete Food Choice Questionnaire (AFCQ)</h3>
+                        <p class="text-sm font-medium text-gray-500 mt-1 sm:mt-0">07/2025 - 10/2025 | Sunshine Coast,
+                            Australia</p>
+                    </div>
+                    <p class="text-gray-600 italic mb-2">Academic Project - Master of Information and Communications
+                        Technology</p>
+                    <ul class="list-disc ml-5 space-y-1 text-gray-700">
+                        <li><strong>Designed and deployed a comprehensive, data-driven survey</strong> to investigate
+                            key factors influencing athletes' nutritional choices and performance.</li>
+                        <li><strong>Applied advanced statistical tools</strong> for quantitative data analysis,
+                            successfully interpreting complex correlations between dietary habits and athletic outcomes.
+                        </li>
+                        <li><strong>Authored a detailed research report (over 50 pages)</strong> and delivered a
+                            professional presentation to the academic panel, demonstrating high-level research
+                            methodology and reporting skills.</li>
+                        <li><strong>Developed expertise</strong> in full-cycle research design, stakeholder
+                            communication, critical data interpretation, and technical documentation.</li>
+                    </ul>
+                </div>
+
+                <!-- Experience Item 2: Internship - ENHANCED DETAIL -->
+                <div class="card p-5 rounded-xl">
+                    <div class="sm:flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-semibold text-blue-600">Internship in Design and Development of the Web
+                            Application</h3>
+                        <p class="text-sm font-medium text-gray-500 mt-1 sm:mt-0">08/2021 - 11/2021 | Chitwan, Bharatpur
+                        </p>
+                    </div>
+                    <p class="text-gray-600 italic mb-2">Web Development Internship</p>
+                    <ul class="list-disc ml-5 space-y-1 text-gray-700">
+                        <li><strong>Contributed to front-end development</strong> using HTML, CSS, and JavaScript,
+                            focusing on implementing responsive and visually appealing user interfaces.</li>
+                        <li><strong>Assisted in integrating back-end logic</strong> using PHP for dynamic content
+                            generation, form validation, and basic data interaction.</li>
+                        <li><strong>Gained hands-on experience</strong> in customizing and managing CMS platforms,
+                            primarily working with WordPress themes and plugins to deliver client-specific features.
+                        </li>
+                        <li><strong>Collaborated effectively</strong> within a small development team, enhancing
+                            foundational knowledge in the full web development lifecycle.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Tab Content: Education -->
+            <section id="education" class="tab-content">
+                <h2 class="text-2xl font-bold mb-4 border-l-4 border-blue-500 pl-3">Education History</h2>
+
+                <!-- Education Item 1: Master's -->
+                <div class="card p-5 rounded-xl mb-4">
+                    <div class="sm:flex justify-between items-start mb-1">
+                        <h3 class="text-xl font-semibold text-blue-600">Master of Information and Communications
+                            Technology</h3>
+                        <p class="text-sm font-medium text-gray-500 mt-1 sm:mt-0">02/2024 - Present</p>
+                    </div>
+                    <p class="text-gray-700">University of the Sunshine Coast, Australia</p>
+                </div>
+
+                <!-- Education Item 2: Bachelor's -->
+                <div class="card p-5 rounded-xl mb-4">
+                    <div class="sm:flex justify-between items-start mb-1">
+                        <h3 class="text-xl font-semibold text-blue-600">Bachelor of Science in Computer Science and
+                            Information Technology (Bsc.CSIT)</h3>
+                        <p class="text-sm font-medium text-gray-500 mt-1 sm:mt-0">2017 - 2022</p>
+                    </div>
+                    <p class="text-gray-700">Birendra Multiple Campus, Chitwan, Nepal</p>
+                </div>
+
+                <!-- Education Item 3: Certificate III -->
+                <div class="card p-5 rounded-xl mb-4">
+                    <div class="sm:flex justify-between items-start mb-1">
+                        <h3 class="text-xl font-semibold text-blue-600">Certificate III in Individual Support</h3>
+                        <p class="text-sm font-medium text-gray-500 mt-1 sm:mt-0">2024 - 2024</p>
+                    </div>
+                    <p class="text-gray-700">Australian Wide Training Institute, Brisbane, Australia</p>
+                </div>
+
+                <!-- Education Item 4: High School -->
+                <div class="card p-5 rounded-xl">
+                    <div class="sm:flex justify-between items-start mb-1">
+                        <h3 class="text-xl font-semibold text-blue-600">National Examination Board</h3>
+                        <p class="text-sm font-medium text-gray-500 mt-1 sm:mt-0">2015 - 2017</p>
+                    </div>
+                    <p class="text-gray-700">Valmiki Shiksha Sadan, Chitwan, Nepal</p>
+                </div>
+            </section>
+
+            <!-- Tab Content: Certificates -->
+            <section id="certificates" class="tab-content">
+                <h2 class="text-2xl font-bold mb-4 border-l-4 border-blue-500 pl-3">Licenses & Certifications</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Certificate Item 1 -->
+                   <a href="https://www.credly.com/badges/167915ae-97ac-4a13-9f64-b3b1b89de18b/public_url" target="_blank">
+    <div class="card p-5 rounded-xl flex items-center space-x-3 cursor-pointer hover:bg-gray-100">
+        <svg class="w-7 h-7 text-yellow-500 flex-shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#737373" d="M0 0h11.5v11.5H0z"/>
+    <path fill="#737373" d="M12.5 0H24v11.5H12.5z"/>
+    <path fill="#737373" d="M0 12.5h11.5V24H0z"/>
+    <path fill="#737373" d="M12.5 12.5H24V24H12.5z"/>
+</svg>
+        <div>
+            <p class="text-lg font-semibold text-blue-600">Microsoft Certified: Power Platform Fundamentals</p>
+            <p class="text-gray-600">Certificate of Completion</p>
+        </div>
+    </div>
+</a>
+
+<a href="https://www.credly.com/badges/2b17902c-37ea-499d-b2c3-6326db039c77/public_url" target="_blank">
+    <div class="card p-5 rounded-xl flex items-center space-x-3 cursor-pointer hover:bg-gray-100">
+        <svg class="w-7 h-7 text-yellow-500 flex-shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#737373" d="M0 0h11.5v11.5H0z"/>
+    <path fill="#737373" d="M12.5 0H24v11.5H12.5z"/>
+    <path fill="#737373" d="M0 12.5h11.5V24H0z"/>
+    <path fill="#737373" d="M12.5 12.5H24V24H12.5z"/>
+</svg>
+        <div>
+            <p class="text-lg font-semibold text-blue-600">Microsoft Certified: Azure AI Fundamentals</p>
+            <p class="text-gray-600">Certificate of Completion</p>
+        </div>
+    </div>
+</a>
+
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="text-center py-4 mt-8 text-gray-500 text-sm">
+            <p>&copy; 2025 Srijan Subedi Portfolio.</p>
+        </footer>
+    </div>
+
+    <script>
+        // JavaScript for Tab Functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            // Function to show the active tab
+            function showTab(tabId) {
+                // Remove active class from all buttons and contents
+                tabButtons.forEach(button => button.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+
+                // Add active class to the selected button and content
+                const activeTabButton = document.querySelector(`[data-tab="${tabId}"]`);
+                const activeTabContent = document.getElementById(tabId);
+
+                if (activeTabButton) {
+                    activeTabButton.classList.add('active');
+                }
+                if (activeTabContent) {
+                    activeTabContent.classList.add('active');
+                }
+            }
+
+            // Add click listener to all tab buttons
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const tabId = button.getAttribute('data-tab');
+                    showTab(tabId);
+                });
+            });
+
+            // Initialize: Show the first tab on load
+            if (tabButtons.length > 0) {
+                showTab(tabButtons[0].getAttribute('data-tab'));
+            }
+        });
+    </script>
+</body>
+
+</html>
